@@ -1,606 +1,890 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bryan Cerezo | IT Professional</title>
+    <meta name="description" content="Bryan Cerezo — Solutions Architect & Product Leader specializing in enterprise Telecom, Banking, and FinTech architecture. Open to opportunities in UAE, Australia, and globally.">
+    <title>Bryan Cerezo — Solutions Architect & Product Leader</title>
 
-    <!-- Tab Icon (Favicon) -->
     <link rel="icon" type="image/ico" href="images/favicon.ico">
 
+    <!-- Dark-mode-first initialization (respects saved preference) -->
     <script>
-        if (localStorage.getItem('color-theme') === 'dark' || 
-           (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else {
+        if (localStorage.getItem('color-theme') === 'light') {
             document.documentElement.classList.remove('dark');
+        } else {
+            document.documentElement.classList.add('dark');
         }
     </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-	<script>
-    	tailwind.config = {
-        	darkMode: 'class',
-        	theme: {
-            	extend: {
-                	colors: {
-                    	darkBg: '#0f172a',
-                    	darkCard: '#1e293b'
-                	},
-                	fontFamily: {
-                    	sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    	mono: ['"JetBrains Mono"', 'monospace'],
-                	}
-            	}
-        	}
-    	}
-	</script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
 
     <style>
-        .gradient-text {
-            background: linear-gradient(to right, #3b82f6, #8b5cf6);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .bg-grid {
+            background-size: 32px 32px;
+            background-image: radial-gradient(circle, rgba(161, 161, 170, 0.16) 1px, transparent 1px);
         }
-        .nav-link::after {
-            content: '';
-            display: block;
-            width: 0;
-            height: 2px;
-            background: #3b82f6;
-            transition: width .3s;
-        }
-        .nav-link:hover::after {
-            width: 100%;
-        }
-        .section-fade {
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        .dark .bg-grid {
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
         }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-gray-100 transition-colors duration-300 font-sans">
+<body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased selection:bg-blue-600 selection:text-white transition-colors duration-300 font-sans">
 
-    <nav class="fixed w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-gray-100 dark:border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Skip Link -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg">
+        Skip to main content
+    </a>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-40 bg-zinc-50/85 dark:bg-zinc-950/85 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800/80">
+        <nav aria-label="Primary Navigation" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
-                <div class="flex-shrink-0 flex items-center">
-                    <span class="text-xl font-bold gradient-text">Bryan Cerezo</span>
-                </div>
-                
-                <div class="hidden lg:flex space-x-6 items-center">
-                    <a href="#home" class="nav-link text-gray-600 dark:text-gray-300 font-medium transition">Home</a>
-                    <a href="#about" class="nav-link text-gray-600 dark:text-gray-300 font-medium transition">About</a>
-                    <a href="#skills" class="nav-link text-gray-600 dark:text-gray-300 font-medium transition">Skills</a>
-                    <a href="#work" class="nav-link text-gray-600 dark:text-gray-300 font-medium transition">Work</a>
-                    <a href="#projects" class="nav-link text-gray-600 dark:text-gray-300 font-medium transition">Projects</a>
-                    <a href="#education" class="nav-link text-gray-600 dark:text-gray-300 font-medium transition">Education</a>
-                    
-                    <div class="h-6 w-px bg-gray-200 dark:bg-slate-700 mx-2"></div>
+                <a href="#home" class="font-mono text-sm font-semibold tracking-tight text-zinc-900 dark:text-white flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded">
+                    <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                    BRYAN CEREZO
+                </a>
 
-                    <button id="theme-toggle" class="p-2 rounded-xl bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-gray-400 hover:ring-2 hover:ring-blue-400 transition-all">
-                        <i id="theme-toggle-dark-icon" class="hidden fas fa-moon"></i>
-                        <i id="theme-toggle-light-icon" class="hidden fas fa-sun text-yellow-400"></i>
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                    <a href="#about" class="hover:text-zinc-900 dark:hover:text-white transition">About</a>
+                    <a href="#projects" class="hover:text-zinc-900 dark:hover:text-white transition">Work</a>
+                    <a href="#experience" class="hover:text-zinc-900 dark:hover:text-white transition">Experience</a>
+                    <a href="#skills" class="hover:text-zinc-900 dark:hover:text-white transition">Capabilities</a>
+                    <a href="#education" class="hover:text-zinc-900 dark:hover:text-white transition">Education</a>
+
+                    <div class="h-4 w-px bg-zinc-300 dark:bg-zinc-800" aria-hidden="true"></div>
+
+                    <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                        <i id="theme-toggle-dark-icon" class="hidden fas fa-moon text-sm" aria-hidden="true"></i>
+                        <i id="theme-toggle-light-icon" class="hidden fas fa-sun text-sm text-amber-400" aria-hidden="true"></i>
                     </button>
 
-                    <a href="https://linkedin.com/in/bryancerezo" target="_blank" class="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition text-2xl">
-                        <i class="fab fa-linkedin"></i>
+                    <a href="#contact" class="px-4 py-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 rounded-lg font-semibold text-xs tracking-wide uppercase hover:bg-zinc-800 dark:hover:bg-zinc-200 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                        Contact
                     </a>
                 </div>
 
-                <div class="lg:hidden flex items-center space-x-4">
-                    <button id="theme-toggle-mobile" class="p-2 rounded-lg bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-gray-400">
-                        <i id="theme-toggle-dark-icon-mobile" class="hidden fas fa-moon"></i>
-                        <i id="theme-toggle-light-icon-mobile" class="hidden fas fa-sun text-yellow-400"></i>
+                <!-- Mobile Controls -->
+                <div class="md:hidden flex items-center space-x-3">
+                    <button id="theme-toggle-mobile" type="button" aria-label="Toggle color theme" class="p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-800">
+                        <i id="theme-toggle-dark-icon-mobile" class="hidden fas fa-moon text-sm" aria-hidden="true"></i>
+                        <i id="theme-toggle-light-icon-mobile" class="hidden fas fa-sun text-sm text-amber-400" aria-hidden="true"></i>
                     </button>
-                    <button id="mobile-menu-button" class="text-gray-600 dark:text-gray-300">
-                        <i class="fas fa-bars text-2xl"></i>
+                    <button id="mobile-menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="p-2 rounded-lg text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800">
+                        <i class="fas fa-bars text-lg" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-50 dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 px-6 py-5 space-y-4">
+            <a href="#about" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">About</a>
+            <a href="#projects" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Selected Work</a>
+            <a href="#experience" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Experience</a>
+            <a href="#skills" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Capabilities</a>
+            <a href="#education" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Education</a>
+            <a href="#contact" class="block w-full text-center px-4 py-2.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 rounded-lg font-semibold text-sm">Get in Touch</a>
         </div>
+    </header>
 
-        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-slate-900 border-b border-gray-100 dark:border-slate-800 p-4 space-y-4">
-            <a href="#home" class="block text-gray-600 dark:text-gray-300 font-medium">Home</a>
-            <a href="#about" class="block text-gray-600 dark:text-gray-300 font-medium">About</a>
-            <a href="#skills" class="block text-gray-600 dark:text-gray-300 font-medium">Skills</a>
-            <a href="#work" class="block text-gray-600 dark:text-gray-300 font-medium">Work</a>
-            <a href="#projects" class="block text-gray-600 dark:text-gray-300 font-medium">Projects</a>
-            <a href="#education" class="block text-gray-600 dark:text-gray-300 font-medium">Education</a>
-            <a href="https://linkedin.com/in/bryancerezo" target="_blank" class="block text-blue-600 font-bold"><i class="fab fa-linkedin mr-2"></i>LinkedIn</a>
-        </div>
-    </nav>
+    <main id="main-content">
 
-    <section id="home" class="pt-32 pb-20 px-4 md:pt-48 md:pb-32 bg-white dark:bg-slate-900 transition-colors">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
-            <div class="flex-1 text-center md:text-left">
-                <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 dark:text-white leading-tight mb-4">
-                    Hi, I'm <br><span class="gradient-text">Bryan Cerezo</span>
-                </h1>
-                <h2 class="text-xl md:text-2xl text-blue-600 dark:text-blue-400 font-semibold tracking-wide uppercase mb-6">
-                    IT Professional
-                </h2>
-                <p class="text-xl text-gray-500 dark:text-gray-400 mb-8 max-w-2xl leading-relaxed">
-                    I bridge the gap between business strategy and high-performance technical execution.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                    <a href="#about" class="px-8 py-4 bg-gray-900 dark:bg-blue-600 text-white rounded-xl font-semibold hover:bg-gray-800 dark:hover:bg-blue-700 transition shadow-xl text-center">About Me</a>
-                </div>
-            </div>
-            <div class="flex-1">
-                <div class="relative">
-                    <div class="absolute -inset-4 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full blur-3xl opacity-20 dark:opacity-10"></div>
-        
-                    <!-- Light Mode Image -->
-                    <img src="images/image-light.png" alt="Bryan Cerezo" class="dark:hidden relative rounded-3xl shadow-2xl w-full max-w-md mx-auto transform hover:scale-105 transition duration-500 border-4 border-white dark:border-slate-700">
+        <!-- Hero Section -->
+        <section id="home" class="relative pt-32 pb-20 md:pt-44 md:pb-28 px-4 sm:px-6 lg:px-8 bg-grid border-b border-zinc-200 dark:border-zinc-800/80">
+            <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs text-zinc-700 dark:text-zinc-300">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        Open to Relocation &amp; Remote · UAE, Australia &amp; Global
+                    </div>
 
-                    <!-- Dark Mode Image -->
-                    <img src="images/image-dark.png" alt="Bryan Cerezo" class="hidden dark:block relative rounded-3xl shadow-2xl w-full max-w-md mx-auto transform hover:scale-105 transition duration-500 border-4 border-white dark:border-slate-700">
-                </div>
-            </div>
-        </div>
-    </section>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-950 dark:text-white leading-[1.08]">
+                        Solutions Architect <br class="hidden sm:inline">
+                        <span class="text-zinc-500 dark:text-zinc-400">&amp; Product Leader.</span>
+                    </h1>
 
-    <section id="about" class="py-20 bg-gray-50 dark:bg-slate-800/50 px-4 transition-colors">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 dark:text-white">About Me</h2>
-                <div class="w-16 h-1 bg-blue-600 mx-auto rounded-full"></div>
-            </div>
-            <div class="max-w-4xl mx-auto space-y-6 text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-                <p>
-                    I am a versatile <strong>Solutions Architect</strong> and <strong>Product Owner</strong> with a proven track record of translating complex business visions into scalable, production-ready systems. My expertise lies at the intersection of product management and technical architecture, allowing me to align user-centric goals with technical feasibility.
-                </p>
-                <p>
-                    With extensive experience in <strong>Product Management</strong>, I specialize in grooming actionable technical requirements, facilitating design sprints, and maximizing ROI by balancing business needs against platform velocity. I am passionate about building resilient digital solutions that drive operational excellence and long-term business value.
-                </p>
-            </div>
-        </div>
-    </section>
+                    <p class="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+                        I design resilient, enterprise-scale systems across <strong class="text-zinc-900 dark:text-zinc-100 font-semibold">Telecom</strong> and <strong class="text-zinc-900 dark:text-zinc-100 font-semibold">FinTech</strong>—translating executive strategy into cloud-native, production-ready architecture.
+                    </p>
 
-    <section id="skills" class="py-20 bg-white dark:bg-slate-900 px-4 transition-colors">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">Expertise & Tech Stack</h2>
-                <div class="w-16 h-1 bg-blue-600 mx-auto rounded-full"></div>
-            </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-                <!-- Product and AI Tools -->
-                <div class="p-6 bg-gray-50 dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700">
-                    <h3 class="text-blue-600 font-bold mb-4"><i class="fas fa-tasks mr-2"></i> Product and AI Tools</h3>
-                    <div class="flex flex-wrap gap-2 text-xs">
-                        <span class="px-3 py-1 bg-white dark:bg-slate-700 rounded-full shadow-sm">Jira</span>
-                        <span class="px-3 py-1 bg-white dark:bg-slate-700 rounded-full shadow-sm">Confluence</span>
-                        <span class="px-3 py-1 bg-white dark:bg-slate-700 rounded-full shadow-sm">ChatGPT</span>
-                        <span class="px-3 py-1 bg-white dark:bg-slate-700 rounded-full shadow-sm">Google Gemini</span>
-                        <span class="px-3 py-1 bg-white dark:bg-slate-700 rounded-full shadow-sm">Claude AI</span>
-                        <span class="px-3 py-1 bg-white dark:bg-slate-700 rounded-full shadow-sm">Prompt Engineering</span>
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#contact" class="px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold text-sm transition shadow-lg shadow-blue-600/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                            Let's Discuss a Role
+                        </a>
+                        <a href="files/Bryan_Cerezo_CV.pdf" download class="inline-flex items-center gap-2 px-6 py-3.5 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 border border-zinc-300 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-700 rounded-xl font-semibold text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                            <i class="fas fa-file-arrow-down text-blue-600 dark:text-blue-400" aria-hidden="true"></i>
+                            Download CV
+                        </a>
+                        <a href="#projects" class="px-4 py-3.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white font-semibold text-sm transition">
+                            View Work &darr;
+                        </a>
                     </div>
                 </div>
-                <!-- Design & Modeling -->
-                <div class="p-6 bg-gray-50 dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700">
-                    <h3 class="text-purple-600 font-bold mb-4"><i class="fas fa-pen-nib mr-2"></i> Design & Modeling</h3>
-                    <div class="flex flex-wrap gap-2 text-xs">
-                        <span class="px-3 py-1 bg-white dark:bg-slate-700 rounded-full shadow-sm">Figma</span>
-                        <span class="px-3 py-1 bg-white dark:bg-slate-700 rounded-full shadow-sm">Lucidchart</span>
-                        <span class="px-3 py-1 bg-white dark:bg-slate-700 rounded-full shadow-sm">Unified Modeling Language</span>
-                    </div>
-                </div>
-                <!-- Cloud & DevOps -->
-                <div class="p-6 bg-gray-50 dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700">
-                    <h3 class="text-orange-600 font-bold mb-4"><i class="fas fa-cloud mr-2"></i> Cloud & DevOps</h3>
-                    <div class="flex flex-wrap gap-2 text-xs">
-                        <span class="px-2 py-1 bg-white dark:bg-slate-700 rounded-full">Amazon Web Services</span>
-                        <span class="px-2 py-1 bg-white dark:bg-slate-700 rounded-full">Google Cloud Platform</span>
-                        <span class="px-2 py-1 bg-white dark:bg-slate-700 rounded-full">Adobe Experience Cloud</span>
-                        <span class="px-2 py-1 bg-white dark:bg-slate-700 rounded-full">Kubernetes</span>
-                        <span class="px-2 py-1 bg-white dark:bg-slate-700 rounded-full">Jenkins</span>
-                    </div>
-                </div>
-                <!-- Systems & Data -->
-                <div class="p-6 bg-gray-50 dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700">
-                    <h3 class="text-green-600 font-bold mb-4"><i class="fas fa-code mr-2"></i> Systems & Data</h3>
-                    <div class="flex flex-wrap gap-2 text-[10px]">
-                        <span class="px-2 py-1 bg-white dark:bg-slate-700 rounded-full">API (REST/SOAP)</span>
-                        <span class="px-2 py-1 bg-white dark:bg-slate-700 rounded-full">XML/JSON</span>
-                        <span class="px-2 py-1 bg-white dark:bg-slate-700 rounded-full">SQL</span>
-                        <span class="px-2 py-1 bg-white dark:bg-slate-700 rounded-full">Magento</span>
-                        <span class="px-2 py-1 bg-white dark:bg-slate-700 rounded-full">Elastic Path</span>
-                        <span class="px-2 py-1 bg-white dark:bg-slate-700 rounded-full">Zoloz eKYC</span>
-                        <span class="px-2 py-1 bg-white dark:bg-slate-700 rounded-full">Microservices</span>
-                        <span class="px-2 py-1 bg-white dark:bg-slate-700 rounded-full">Web Development</span>
-                        <span class="px-2 py-1 bg-white dark:bg-slate-700 rounded-full">iOS & Android Development</span>
+
+                <!-- Portrait -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-sm">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-blue-600/20 to-zinc-500/10 rounded-3xl blur-xl" aria-hidden="true"></div>
+                        <img src="images/image-light.png" alt="Portrait of Bryan Cerezo, Solutions Architect" class="dark:hidden relative rounded-2xl w-full object-cover border border-zinc-200 shadow-2xl">
+                        <img src="images/image-dark.png" alt="Portrait of Bryan Cerezo, Solutions Architect" class="hidden dark:block relative rounded-2xl w-full object-cover border border-zinc-800 shadow-2xl">
                     </div>
                 </div>
             </div>
 
-            <div class="text-center mb-10">
-                <h3 class="text-2xl font-bold uppercase tracking-widest text-gray-400 mb-8">Core Competencies</h3>
-            </div>
-            <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-                <!-- Product Leadership -->
-                <div class="p-6 bg-blue-50 dark:bg-blue-900/10 rounded-2xl border-l-4 border-blue-600">
-                    <h4 class="font-bold text-blue-600 mb-3 text-lg">Product Leadership</h4>
-                    <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Agile / Scrum / Kanban</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Roadmap Development</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Product Lifecycle Management</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Stakeholder Management</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-blue-600 text-xs"></i> Backlog Grooming</li>
-                    </ul>
+            <!-- Authority Strip -->
+            <div class="max-w-6xl mx-auto mt-16 pt-8 border-t border-zinc-200 dark:border-zinc-800/80 grid grid-cols-2 md:grid-cols-4 gap-6 font-mono text-xs">
+                <div>
+                    <p class="text-zinc-500 uppercase">Experience</p>
+                    <p class="text-zinc-900 dark:text-white font-semibold text-sm mt-1">10+ Years in Tech</p>
                 </div>
-
-                <!-- Architecture & Design -->
-                <div class="p-6 bg-purple-50 dark:bg-purple-900/10 rounded-2xl border-l-4 border-purple-600">
-                    <h4 class="font-bold text-purple-600 mb-3 text-lg">Architecture & Design</h4>
-                    <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-purple-600 text-xs"></i> Solutions Architecture</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-purple-600 text-xs"></i> System Design & Integration</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-purple-600 text-xs"></i> Technical Specifications</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-purple-600 text-xs"></i> Requirements Decomposition</li>
-                    </ul>
+                <div>
+                    <p class="text-zinc-500 uppercase">Core Domains</p>
+                    <p class="text-zinc-900 dark:text-white font-semibold text-sm mt-1">Telecom · Banking · FinTech</p>
                 </div>
-
-                <!-- Engineering & DevOps -->
-                <div class="p-6 bg-orange-50 dark:bg-orange-900/10 rounded-2xl border-l-4 border-orange-600">
-                    <h4 class="font-bold text-orange-600 mb-3 text-lg">Engineering & DevOps</h4>
-                    <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-orange-600 text-xs"></i> Infrastructure Automation</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-orange-600 text-xs"></i> CI/CD Pipelines</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-orange-600 text-xs"></i> High Availability</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-orange-600 text-xs"></i> Systems Monitoring</li>
-                    </ul>
+                <div>
+                    <p class="text-zinc-500 uppercase">Cloud &amp; Systems</p>
+                    <p class="text-zinc-900 dark:text-white font-semibold text-sm mt-1">AWS · GCP · Microservices</p>
                 </div>
-
-                <!-- Business Alignment -->
-                <div class="p-6 bg-green-50 dark:bg-green-900/10 rounded-2xl border-l-4 border-green-600">
-                    <h4 class="font-bold text-green-600 mb-3 text-lg">Business Alignment</h4>
-                    <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-600 text-xs"></i> Change Management</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-600 text-xs"></i> Cross-Functional Leadership</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-600 text-xs"></i> Risk Mitigation</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-600 text-xs"></i> Vendor Evaluation</li>
-                    </ul>
+                <div>
+                    <p class="text-zinc-500 uppercase">Global Exposure</p>
+                    <p class="text-zinc-900 dark:text-white font-semibold text-sm mt-1">AU, US &amp; APAC Enterprises</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="work" class="py-20 bg-gray-50 dark:bg-slate-800/50 px-4 transition-colors">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 dark:text-white">Professional Experience</h2>
-                <div class="w-16 h-1 bg-blue-600 mx-auto rounded-full"></div>
+        <!-- About Section -->
+        <section id="about" aria-labelledby="about-heading" class="py-20 md:py-28 px-4 sm:px-6 lg:px-8 border-b border-zinc-200 dark:border-zinc-800/80">
+            <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-4">
+                    <p class="font-mono text-xs text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-2">01 / Profile</p>
+                    <h2 id="about-heading" class="text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                        Bridging Product Strategy &amp; System Architecture
+                    </h2>
+                </div>
+                <div class="lg:col-span-8 space-y-5 text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                    <p>
+                        I am a versatile <strong class="text-zinc-900 dark:text-white font-semibold">Solutions Architect</strong> and <strong class="text-zinc-900 dark:text-white font-semibold">Product Owner</strong> with a proven track record of translating complex business visions into scalable, production-ready systems across telecommunications, digital banking, and FinTech.
+                    </p>
+                    <p>
+                        My strength lies at the intersection of product management and technical architecture: decomposing ambiguous business goals into actionable technical specifications, facilitating design sprints, and maximizing ROI by balancing platform velocity with enterprise resilience.
+                    </p>
+                </div>
             </div>
-            <div class="max-w-4xl mx-auto space-y-4">
-                
-                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 flex flex-col md:flex-row md:items-start gap-4">
-                    <div class="md:w-1/4 text-blue-600 dark:text-blue-400 font-bold pt-1 text-sm">Jun 2026 - Present</div>
-                    <div class="md:w-3/4">
-                        <h3 class="font-bold text-xl dark:text-white leading-none">Solutions Architect</h3>
-                        <div class="text-blue-600 dark:text-blue-400 font-medium text-sm mt-1 mb-2">Globe Telecom</div>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Currently leading the architectural design and technical strategy for enterprise-grade telecommunications solutions.</p>
-                    </div>
-                </div>
+        </section>
 
-                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 flex flex-col md:flex-row md:items-start gap-4">
-                    <div class="md:w-1/4 text-blue-600 dark:text-blue-400 font-bold pt-1 text-sm">Sep 2024 - May 2026</div>
-                    <div class="md:w-3/4">
-                        <h3 class="font-bold text-xl dark:text-white leading-none">Product Owner</h3>
-                        <div class="text-blue-600 dark:text-blue-400 font-medium text-sm mt-1 mb-2">GCash (G-Xchange Inc.)</div>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Translated high-level strategy into actionable technical requirements and groomed user stories for engineering execution.</p>
-                    </div>
-                </div>
-
-                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 flex flex-col md:flex-row md:items-start gap-4">
-                    <div class="md:w-1/4 text-orange-600 dark:text-orange-400 font-bold pt-1 text-sm">Dec 2023 - Sep 2024</div>
-                    <div class="md:w-3/4">
-                        <h3 class="font-bold text-xl dark:text-white leading-none">Solutions Architect</h3>
-                        <div class="text-orange-600 dark:text-orange-400 font-medium text-sm mt-1 mb-2">UBX Philippines</div>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Assigned to UnionBank of the Philippines</p>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Engineered end-to-end architectures aligned with enterprise strategy, scalability, and performance standards.</p>
-                    </div>
-                </div>
-
-                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 flex flex-col md:flex-row md:items-start gap-4">
-                    <div class="md:w-1/4 text-sky-600 dark:text-sky-400 font-bold pt-1 text-sm">Aug 2021 - Dec 2023</div>
-                    <div class="md:w-3/4">
-                        <h3 class="font-bold text-xl dark:text-white leading-none">Technical Designer</h3>
-                        <div class="text-sky-600 dark:text-sky-400 font-medium text-sm mt-1 mb-2">NCS Philippines (formerly Yondu Inc.)</div>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Assigned to Globe Telecom</p>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Directed technical solution delivery by translating strategic objectives into detailed, standard-compliant design specs.</p>
-                    </div>
-                </div>
-
-                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 flex flex-col md:flex-row md:items-start gap-4">
-                    <div class="md:w-1/4 text-sky-600 dark:text-sky-400 font-bold pt-1 text-sm">Dec 2020 - Aug 2021</div>
-                    <div class="md:w-3/4">
-                        <h3 class="font-bold text-xl dark:text-white leading-none">Systems Engineer</h3>
-                        <div class="text-sky-600 dark:text-sky-400 font-medium text-sm mt-1 mb-2">NCS Philippines (formerly Yondu Inc.)</div>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Assigned to Globe Telecom</p>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Established CI/CD pipelines and DevOps practices to empower development and QA teams with continuous delivery.</p>
-                    </div>
-                </div>
-
-                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 flex flex-col md:flex-row md:items-start gap-4">
-                    <div class="md:w-1/4 text-sky-600 dark:text-sky-400 font-bold pt-1 text-sm">Jan 2020 - Dec 2020</div>
-                    <div class="md:w-3/4">
-                        <h3 class="font-bold text-xl dark:text-white leading-none">Systems Analyst</h3>
-                        <div class="text-sky-600 dark:text-sky-400 font-medium text-sm mt-1 mb-2">NCS Philippines (formerly Yondu Inc.)</div>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Assigned to Globe Telecom</p>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Translated high-level business needs into granular functional requirements and technical specifications for development.</p>
-                    </div>
-                </div>
-
-                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 flex flex-col md:flex-row md:items-start gap-4 opacity-75 hover:opacity-100 transition-opacity">
-                    <div class="md:w-1/4 text-gray-500 dark:text-gray-400 font-bold pt-1 text-sm">Mar 2019 - Jan 2020</div>
-                    <div class="md:w-3/4">
-                        <h3 class="font-bold text-xl dark:text-white leading-none text-gray-700 dark:text-gray-200">IT Service Desk Analyst</h3>
-                        <div class="text-red-600 dark:text-red-400 font-medium text-sm mt-1 mb-2">Fujitsu Philippines Global Delivery Center</div>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Client: TAFE Queensland, Australia</p>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Provided technical analysis and operational support within a global delivery center environment.</p>
-                    </div>
-                </div>
-
-                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 flex flex-col md:flex-row md:items-start gap-4 opacity-75 hover:opacity-100 transition-opacity">
-                    <div class="md:w-1/4 text-gray-500 dark:text-gray-400 font-bold pt-1 text-sm">May 2015 - Mar 2019</div>
-                    <div class="md:w-3/4">
-                        <h3 class="font-bold text-xl dark:text-white leading-none text-gray-700 dark:text-gray-200">Teammate</h3>
-                        <div class="text-purple-600 dark:text-purple-400 font-medium text-sm mt-1 mb-2">TaskUs</div>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Clients: Uber, Ring.com, Postmates, Valve Corporation</p>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Delivered high-tier technical troubleshooting and resolution for complex systems support incidents.</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="projects" class="py-20 bg-white dark:bg-slate-900 px-4 transition-colors">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 dark:text-white">Key Projects</h2>
-                <div class="w-16 h-1 bg-blue-600 mx-auto rounded-full"></div>
-            </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Globe At Home 5G WiFi-->
-                <div class="p-6 bg-gray-50 dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700 flex flex-col justify-between gap-4">
+        <!-- All 9 Projects (Static HTML + Domain Filters + Interactive Modal) -->
+        <section id="projects" aria-labelledby="projects-heading" class="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-zinc-100/50 dark:bg-zinc-900/30 border-b border-zinc-200 dark:border-zinc-800/80">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                     <div>
-						<div class="flex justify-between items-start mb-2">
-                        	<h3 class="font-bold text-lg dark:text-white">Globe At Home 5G Wi-Fi</h3>
-                        	<span class="text-xs font-bold text-blue-600 uppercase">Globe</span>
-                    	</div>
-                    	<p class="text-sm text-gray-500 dark:text-gray-400">Architected end-to-end acquisition and post-sales user journeys for LoopDL’s the101 and loop 5G devices, including the implementation of location-based access controls/geolocking.</p>
-					</div>
-
-					<a href="https://shop.globe.com.ph/gah5gwifi/discovery/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline w-fit">
-				        Visit Website
-				        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-				            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-				        </svg>
-				    </a>
-                </div>
-                
-                <!-- GCash Account Offboarding -->
-                <div class="p-6 bg-gray-50 dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700">
-                    <div class="flex justify-between items-start mb-2">
-                        <h3 class="font-bold text-lg dark:text-white">Basic Account Offboarding</h3>
-                        <span class="text-xs font-bold text-blue-600 uppercase">GCash</span>
+                        <p class="font-mono text-xs text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-2">02 / Selected Work</p>
+                        <h2 id="projects-heading" class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                            Enterprise Architecture &amp; Delivery
+                        </h2>
                     </div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">Spearheaded critical user offboarding roadmaps to ensure BSP Circular 921 compliance and long-term strategic alignment.</p>
-                </div>
 
-                <!-- One NPS -->
-                <div class="p-6 bg-gray-50 dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700">
-                    <div class="flex justify-between items-start mb-2">
-                        <h3 class="font-bold text-lg dark:text-white">One NPS (Net Promoter Score)</h3>
-                        <span class="text-xs font-bold text-orange-600 uppercase">UnionBank</span>
+                    <!-- Domain Filter Buttons -->
+                    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by industry">
+                        <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 transition">
+                            All (9)
+                        </button>
+                        <button type="button" data-filter="telecom" class="filter-btn px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800 hover:text-zinc-900 dark:hover:text-white transition">
+                            Telecom (4)
+                        </button>
+                        <button type="button" data-filter="fintech" class="filter-btn px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800 hover:text-zinc-900 dark:hover:text-white transition">
+                            Banking &amp; FinTech (5)
+                        </button>
                     </div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">Designed end-to-end architecture to centralize NPS scores from all digital touchpoints into a unified management platform.</p>
                 </div>
 
-                <!-- Personal Loans -->
-                <div class="p-6 bg-gray-50 dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700 flex flex-col justify-between gap-4">
-                    <div>
-						<div class="flex justify-between items-start mb-2">
-                        	<h3 class="font-bold text-lg dark:text-white">UnionBank Personal Loans</h3>
-                        	<span class="text-xs font-bold text-orange-600 uppercase">UnionBank</span>
-                    	</div>
-                    	<p class="text-sm text-gray-500 dark:text-gray-400">Architected end-to-end straight-through processing (STP) and deviation request workflows for Personal Loans.</p>
-					</div>
+                <!-- Static HTML Project Grid (All 9 Projects & All 5 Live Hyperlinks) -->
+                <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-					<a href="https://apply.cc-pl.unionbankph.com/PLCC/Prequalifacton_PL_1stScreen?scode=DLORUBLMP1&pcode=PL201" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline w-fit">
-				        Visit Website
-				        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-				            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-				        </svg>
-				    </a>
-                </div>
-
-                <!-- VISA Installments -->
-                <div class="p-6 bg-gray-50 dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700">
-                    <div class="flex justify-between items-start mb-2">
-                        <h3 class="font-bold text-lg dark:text-white">UnionBank Visa & MasterCard Installments</h3>
-                        <span class="text-xs font-bold text-orange-600 uppercase">UnionBank</span>
-                    </div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">Designed global installment architecture for Visa/MasterCard merchants supporting local and international transactions.</p>
-                </div>
-
-                <!-- Citibank Migration -->
-                <div class="p-6 bg-gray-50 dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700">
-                    <div class="flex justify-between items-start mb-2">
-                        <h3 class="font-bold text-lg dark:text-white">Citibank PH Data Migration to UnionBank PH</h3>
-                        <span class="text-xs font-bold text-orange-600 uppercase">UnionBank</span>
-                    </div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400">Supported large-scale data migration activities for Citibank PH customers to internal UBP platforms.</p>
-                </div>
-
-                <!-- GFiber Prepaid -->
-				<div class="p-6 bg-gray-50 dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700 flex flex-col justify-between gap-4">
-				    <div>
-				        <div class="flex justify-between items-start mb-2">
-				            <h3 class="font-bold text-lg dark:text-white">GFiber Prepaid</h3>
-				            <span class="text-xs font-bold text-blue-600 uppercase">Globe</span>
-				        </div>
-				        <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Architected full acquisition and aftersales journeys including automated provisioning and technician repair request via GlobeOne app.</p>
-				    </div>
-				    
-				    <a href="https://gfiberprepaid.globe.com.ph/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline w-fit">
-				        Visit Website
-				        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-				            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-				        </svg>
-				    </a>
-				</div>
-				
-				<!-- GFiber Postpaid -->
-				<div class="p-6 bg-gray-50 dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700 flex flex-col justify-between">
-				    <div>
-				        <div class="flex justify-between items-start mb-2">
-				            <h3 class="font-bold text-lg dark:text-white">GFiber Postpaid</h3>
-				            <span class="text-xs font-bold text-blue-600 uppercase">Globe</span>
-				        </div>
-				        <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Architected full acquisition and aftersales journeys including automated provisioning and ID verification.</p>
-				    </div>
-				    
-				    <a href="https://shop.globe.com.ph/broadband/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">
-				        Visit Website
-				        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-				            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-				        </svg>
-				    </a>
-				</div>
-
-                <!-- New Globe Online -->
-                <div class="p-6 bg-gray-50 dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700 flex flex-col justify-between">
-                    <div>
-						<div class="flex justify-between items-start mb-2">
-                        	<h3 class="font-bold text-lg dark:text-white">New Globe Online Shop</h3>
-                        	<span class="text-xs font-bold text-blue-600 uppercase">Globe</span>
-                    	</div>
-                    	<p class="text-sm text-gray-500 dark:text-gray-400">Designed "Buy Load" ecosystems and automated Postpaid renewal workflows with real-time plan swapping.</p>
-					</div>
-
-					<a href="https://shop.globe.com.ph/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">
-				        Visit Website
-				        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-				            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-				        </svg>
-				    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="education" class="py-20 bg-gray-50 dark:bg-slate-800/50 px-4 transition-colors">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 dark:text-white">Education & Certifications</h2>
-                <div class="w-16 h-1 bg-blue-600 mx-auto rounded-full"></div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                <!-- Education -->
-                <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl border-l-8 border-blue-600 shadow-sm">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-2xl text-blue-600">
-                            <i class="fas fa-graduation-cap text-2xl"></i>
+                    <!-- 1. Globe At Home 5G Wi-Fi -->
+                    <article data-category="telecom" class="project-card group p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-6 hover:border-blue-500/60 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Telecom · 5G</span>
+                                <span class="font-mono text-xs text-zinc-500">Globe</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-zinc-950 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">Globe At Home 5G Wi-Fi</h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Architected end-to-end acquisition and post-sales user journeys for LoopDL’s the101 and loop 5G devices, including location-based access controls and geolocking.
+                            </p>
                         </div>
-                        <h3 class="text-xl font-bold dark:text-white uppercase tracking-tight">Education</h3>
-                    </div>
-                    <div class="space-y-4">
-                        <div class="p-4 border border-gray-100 dark:border-slate-700 rounded-2xl">
-                            <h4 class="font-bold text-gray-800 dark:text-gray-200">Bachelor of Science in Information Technology</h4>
-                            <p class="text-sm text-blue-600 dark:text-blue-400 font-medium">Universidad de Dagupan</p>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 font-medium italic">(formerly Colegio de Dagupan)</p>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">Jun 2011 - Apr 2015</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                            <button type="button" data-project-id="gah-5g" class="open-modal-btn inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                                Architecture Brief <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                            </button>
+                            <a href="https://shop.globe.com.ph/gah5gwifi/discovery/" target="_blank" rel="noopener noreferrer" aria-label="Visit Globe At Home 5G Wi-Fi website" class="font-mono text-xs text-blue-600 dark:text-blue-400 hover:underline">
+                                Visit Website <i class="fas fa-arrow-up-right-from-square text-[10px] ml-0.5" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 2. GCash Basic Account Offboarding -->
+                    <article data-category="fintech" class="project-card group p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-6 hover:border-blue-500/60 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">FinTech · Compliance</span>
+                                <span class="font-mono text-xs text-zinc-500">GCash</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-zinc-950 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">Basic Account Offboarding</h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Spearheaded critical user offboarding roadmaps to ensure Central Bank (BSP Circular 921) regulatory compliance and long-term strategic alignment.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                            <button type="button" data-project-id="gcash-offboarding" class="open-modal-btn inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                                Architecture Brief <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                            </button>
+                            <span class="font-mono text-[11px] text-zinc-400 dark:text-zinc-600">Internal System</span>
+                        </div>
+                    </article>
+
+                    <!-- 3. One NPS -->
+                    <article data-category="fintech" class="project-card group p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-6 hover:border-blue-500/60 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Banking · Analytics</span>
+                                <span class="font-mono text-xs text-zinc-500">UnionBank</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-zinc-950 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">One NPS (Net Promoter Score)</h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Designed end-to-end architecture to centralize NPS scores from all digital touchpoints into a unified enterprise management platform.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                            <button type="button" data-project-id="ubp-nps" class="open-modal-btn inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                                Architecture Brief <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                            </button>
+                            <span class="font-mono text-[11px] text-zinc-400 dark:text-zinc-600">Internal System</span>
+                        </div>
+                    </article>
+
+                    <!-- 4. UnionBank Personal Loans -->
+                    <article data-category="fintech" class="project-card group p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-6 hover:border-blue-500/60 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Banking · Lending</span>
+                                <span class="font-mono text-xs text-zinc-500">UnionBank</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-zinc-950 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">UnionBank Personal Loans</h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Architected end-to-end Straight-Through Processing (STP) and automated deviation request workflows for digital Personal Loans.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                            <button type="button" data-project-id="ubp-loans" class="open-modal-btn inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                                Architecture Brief <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                            </button>
+                            <a href="https://apply.cc-pl.unionbankph.com/PLCC/Prequalifacton_PL_1stScreen?scode=DLORUBLMP1&pcode=PL201" target="_blank" rel="noopener noreferrer" aria-label="Visit UnionBank Personal Loans website" class="font-mono text-xs text-blue-600 dark:text-blue-400 hover:underline">
+                                Visit Website <i class="fas fa-arrow-up-right-from-square text-[10px] ml-0.5" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 5. UnionBank Visa & MasterCard Installments -->
+                    <article data-category="fintech" class="project-card group p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-6 hover:border-blue-500/60 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Payments · Global</span>
+                                <span class="font-mono text-xs text-zinc-500">UnionBank</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-zinc-950 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">UnionBank Visa &amp; MasterCard Installments</h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Designed global installment architecture for Visa and MasterCard merchants supporting both local and international transactions.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                            <button type="button" data-project-id="ubp-installments" class="open-modal-btn inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                                Architecture Brief <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                            </button>
+                            <span class="font-mono text-[11px] text-zinc-400 dark:text-zinc-600">Internal System</span>
+                        </div>
+                    </article>
+
+                    <!-- 6. Citibank PH Data Migration to UnionBank PH -->
+                    <article data-category="fintech" class="project-card group p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-6 hover:border-blue-500/60 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">M&amp;A · Data Migration</span>
+                                <span class="font-mono text-xs text-zinc-500">UnionBank</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-zinc-950 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">Citibank PH to UnionBank PH Migration</h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Supported large-scale enterprise data migration activities transitioning Citibank PH retail banking customers to internal UnionBank core platforms.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                            <button type="button" data-project-id="citi-migration" class="open-modal-btn inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                                Architecture Brief <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                            </button>
+                            <span class="font-mono text-[11px] text-zinc-400 dark:text-zinc-600">Internal System</span>
+                        </div>
+                    </article>
+
+                    <!-- 7. GFiber Prepaid -->
+                    <article data-category="telecom" class="project-card group p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-6 hover:border-blue-500/60 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Telecom · Broadband</span>
+                                <span class="font-mono text-xs text-zinc-500">Globe</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-zinc-950 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">GFiber Prepaid</h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Architected full acquisition and aftersales journeys including automated provisioning and technician repair requests via the GlobeOne app.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                            <button type="button" data-project-id="gfiber-prepaid" class="open-modal-btn inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                                Architecture Brief <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                            </button>
+                            <a href="https://gfiberprepaid.globe.com.ph/" target="_blank" rel="noopener noreferrer" aria-label="Visit GFiber Prepaid website" class="font-mono text-xs text-blue-600 dark:text-blue-400 hover:underline">
+                                Visit Website <i class="fas fa-arrow-up-right-from-square text-[10px] ml-0.5" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 8. GFiber Postpaid -->
+                    <article data-category="telecom" class="project-card group p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-6 hover:border-blue-500/60 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Telecom · Broadband</span>
+                                <span class="font-mono text-xs text-zinc-500">Globe</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-zinc-950 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">GFiber Postpaid</h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Architected full acquisition and aftersales journeys including automated provisioning and eKYC ID verification.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                            <button type="button" data-project-id="gfiber-postpaid" class="open-modal-btn inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                                Architecture Brief <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                            </button>
+                            <a href="https://shop.globe.com.ph/broadband/" target="_blank" rel="noopener noreferrer" aria-label="Visit GFiber Postpaid website" class="font-mono text-xs text-blue-600 dark:text-blue-400 hover:underline">
+                                Visit Website <i class="fas fa-arrow-up-right-from-square text-[10px] ml-0.5" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 9. New Globe Online Shop -->
+                    <article data-category="telecom" class="project-card group p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-6 hover:border-blue-500/60 transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Telecom · E-Commerce</span>
+                                <span class="font-mono text-xs text-zinc-500">Globe</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-zinc-950 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">New Globe Online Shop</h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                Designed "Buy Load" ecosystems and automated Postpaid renewal workflows with real-time plan swapping.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                            <button type="button" data-project-id="globe-online-shop" class="open-modal-btn inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 transition">
+                                Architecture Brief <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                            </button>
+                            <a href="https://shop.globe.com.ph/" target="_blank" rel="noopener noreferrer" aria-label="Visit New Globe Online Shop website" class="font-mono text-xs text-blue-600 dark:text-blue-400 hover:underline">
+                                Visit Website <i class="fas fa-arrow-up-right-from-square text-[10px] ml-0.5" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section (All 8 Roles Preserved) -->
+        <section id="experience" aria-labelledby="experience-heading" class="py-20 md:py-28 px-4 sm:px-6 lg:px-8 border-b border-zinc-200 dark:border-zinc-800/80">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-14">
+                    <p class="font-mono text-xs text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-2">03 / Career Track</p>
+                    <h2 id="experience-heading" class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                        Professional Experience
+                    </h2>
+                </div>
+
+                <div class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                    <!-- Globe Telecom -->
+                    <div class="py-7 grid md:grid-cols-12 gap-4">
+                        <div class="md:col-span-3 font-mono text-xs text-zinc-500 dark:text-zinc-400 pt-1">JUN 2026 — PRESENT</div>
+                        <div class="md:col-span-9">
+                            <h3 class="text-lg font-bold text-zinc-950 dark:text-white">Solutions Architect</h3>
+                            <p class="text-sm font-medium text-blue-600 dark:text-blue-400 mb-2">Globe Telecom</p>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Leading architectural design and technical strategy for enterprise-grade telecommunications and digital commerce platforms.</p>
                         </div>
                     </div>
-                </div>
 
-                <!-- Certification -->
-                <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl border-l-8 border-purple-600 shadow-sm">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="p-3 bg-purple-100 dark:bg-purple-900/30 rounded-2xl text-purple-600">
-                            <i class="fas fa-award text-2xl"></i>
+                    <!-- GCash -->
+                    <div class="py-7 grid md:grid-cols-12 gap-4">
+                        <div class="md:col-span-3 font-mono text-xs text-zinc-500 dark:text-zinc-400 pt-1">SEP 2024 — MAY 2026</div>
+                        <div class="md:col-span-9">
+                            <h3 class="text-lg font-bold text-zinc-950 dark:text-white">Product Owner</h3>
+                            <p class="text-sm font-medium text-blue-600 dark:text-blue-400 mb-2">GCash (G-Xchange Inc.)</p>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Translated high-level FinTech strategy into actionable technical requirements, regulatory roadmaps, and groomed user stories for engineering execution.</p>
                         </div>
-                        <h3 class="text-xl font-bold dark:text-white uppercase tracking-tight">Certifications</h3>
                     </div>
-                    <div class="space-y-4">
-                        <div class="p-4 border border-gray-100 dark:border-slate-700 rounded-2xl">
-                            <h4 class="font-bold text-gray-800 dark:text-gray-200">Civil Service Eligibility - Professional Level</h4>
-                            <p class="text-sm text-purple-600 dark:text-purple-400 font-medium">Civil Service Commission - Philippines</p>
-                            <div class="mt-2 text-xs text-gray-500 dark:text-gray-400 flex flex-col gap-1">
-                                <span>Credential ID: 13-191115-1321</span>
-                                <span>Issued Aug 2019</span>
+
+                    <!-- UBX / UnionBank -->
+                    <div class="py-7 grid md:grid-cols-12 gap-4">
+                        <div class="md:col-span-3 font-mono text-xs text-zinc-500 dark:text-zinc-400 pt-1">DEC 2023 — SEP 2024</div>
+                        <div class="md:col-span-9">
+                            <h3 class="text-lg font-bold text-zinc-950 dark:text-white">Solutions Architect</h3>
+                            <p class="text-sm font-medium text-blue-600 dark:text-blue-400 mb-2">UBX Philippines · Assigned to UnionBank of the Philippines</p>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Engineered end-to-end banking architectures aligned with enterprise strategy, scalability, and performance standards across lending, card installments, and core migrations.</p>
+                        </div>
+                    </div>
+
+                    <!-- NCS Philippines (3 Progressive Roles Shown Clearly) -->
+                    <div class="py-7 grid md:grid-cols-12 gap-4">
+                        <div class="md:col-span-3 font-mono text-xs text-zinc-500 dark:text-zinc-400 pt-1">JAN 2020 — DEC 2023</div>
+                        <div class="md:col-span-9">
+                            <div class="mb-4">
+                                <h3 class="text-lg font-bold text-zinc-950 dark:text-white">NCS Philippines <span class="text-sm font-normal text-zinc-500">(formerly Yondu Inc.)</span></h3>
+                                <p class="text-sm font-medium text-blue-600 dark:text-blue-400">Assigned to Globe Telecom · 3-Role Progression</p>
+                            </div>
+                            <div class="space-y-4 border-l-2 border-zinc-200 dark:border-zinc-800 pl-5">
+                                <div>
+                                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                        <h4 class="text-sm font-bold text-zinc-900 dark:text-zinc-100">Technical Designer</h4>
+                                        <span class="font-mono text-[11px] text-zinc-500">Aug 2021 — Dec 2023</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Directed technical solution delivery by translating strategic objectives into detailed, standard-compliant design specifications.</p>
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                        <h4 class="text-sm font-bold text-zinc-900 dark:text-zinc-100">Systems Engineer</h4>
+                                        <span class="font-mono text-[11px] text-zinc-500">Dec 2020 — Aug 2021</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Established CI/CD pipelines and DevOps practices to empower development and QA teams with continuous delivery.</p>
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                        <h4 class="text-sm font-bold text-zinc-900 dark:text-zinc-100">Systems Analyst</h4>
+                                        <span class="font-mono text-[11px] text-zinc-500">Jan 2020 — Dec 2020</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Translated high-level business needs into granular functional requirements and technical specifications for engineering teams.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
+
+                    <!-- Fujitsu -->
+                    <div class="py-7 grid md:grid-cols-12 gap-4">
+                        <div class="md:col-span-3 font-mono text-xs text-zinc-500 dark:text-zinc-400 pt-1">MAR 2019 — JAN 2020</div>
+                        <div class="md:col-span-9">
+                            <h3 class="text-base font-bold text-zinc-800 dark:text-zinc-200">IT Service Desk Analyst</h3>
+                            <p class="text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">Fujitsu Philippines Global Delivery Center · Client: <strong class="text-zinc-900 dark:text-zinc-200">TAFE Queensland, Australia</strong></p>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Provided technical analysis and operational systems support within an international global delivery center environment.</p>
+                        </div>
+                    </div>
+
+                    <!-- TaskUs -->
+                    <div class="py-7 grid md:grid-cols-12 gap-4">
+                        <div class="md:col-span-3 font-mono text-xs text-zinc-500 dark:text-zinc-400 pt-1">MAY 2015 — MAR 2019</div>
+                        <div class="md:col-span-9">
+                            <h3 class="text-base font-bold text-zinc-800 dark:text-zinc-200">Technical Support Specialist (Teammate)</h3>
+                            <p class="text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">TaskUs · Clients: <strong class="text-zinc-900 dark:text-zinc-200">Uber, Ring.com, Postmates, Valve Corporation</strong></p>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">Delivered high-tier technical troubleshooting and resolution for complex systems support incidents across US tech enterprises.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer class="py-12 bg-gray-900 text-white text-center">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="flex justify-center space-x-6 mb-8">
-                <a href="https://linkedin.com/in/bryancerezo" target="_blank" class="text-gray-400 hover:text-white text-2xl transition"><i class="fab fa-linkedin"></i></a>
-                <a href="mailto:thebryancerezo@gmail.com" class="text-gray-400 hover:text-white text-2xl transition"><i class="fas fa-envelope"></i></a>
+        <!-- Capabilities & Tech Stack -->
+        <section id="skills" aria-labelledby="skills-heading" class="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-zinc-100/50 dark:bg-zinc-900/30 border-b border-zinc-200 dark:border-zinc-800/80">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-14">
+                    <p class="font-mono text-xs text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-2">04 / Capabilities</p>
+                    <h2 id="skills-heading" class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                        Expertise &amp; Technical Stack
+                    </h2>
+                </div>
+
+                <!-- Tech Stack Cards -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                    <div class="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400 font-semibold mb-4">Cloud &amp; DevOps</h3>
+                        <ul class="space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
+                            <li>Amazon Web Services (AWS)</li>
+                            <li>Google Cloud Platform (GCP)</li>
+                            <li>Adobe Experience Cloud</li>
+                            <li>Kubernetes</li>
+                            <li>Jenkins &amp; CI/CD Pipelines</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400 font-semibold mb-4">Systems &amp; Data</h3>
+                        <ul class="space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
+                            <li>Microservices &amp; APIs (REST/SOAP)</li>
+                            <li>SQL, XML &amp; JSON</li>
+                            <li>Magento &amp; Elastic Path</li>
+                            <li>Zoloz eKYC</li>
+                            <li>Web, iOS &amp; Android Ecosystems</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400 font-semibold mb-4">Design &amp; Modeling</h3>
+                        <ul class="space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
+                            <li>Unified Modeling Language (UML)</li>
+                            <li>Lucidchart Architecture Diagrams</li>
+                            <li>Figma Wireframing &amp; Flows</li>
+                            <li>Technical Specifications</li>
+                            <li>Requirements Decomposition</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400 font-semibold mb-4">Product &amp; AI Tools</h3>
+                        <ul class="space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
+                            <li>Jira &amp; Confluence</li>
+                            <li>Agile / Scrum / Kanban</li>
+                            <li>Prompt Engineering</li>
+                            <li>AI Workflow Integration (Gemini, Claude, ChatGPT)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Core Competencies Bar -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/80 bg-zinc-50 dark:bg-zinc-950/60">
+                        <h4 class="text-sm font-bold text-zinc-950 dark:text-white mb-2">Product Leadership</h4>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">Roadmap Development · Product Lifecycle Management · Stakeholder Alignment · Backlog Grooming</p>
+                    </div>
+                    <div class="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/80 bg-zinc-50 dark:bg-zinc-950/60">
+                        <h4 class="text-sm font-bold text-zinc-950 dark:text-white mb-2">Architecture &amp; Design</h4>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">Solutions Architecture · System Integration · Technical Specs · Requirements Decomposition</p>
+                    </div>
+                    <div class="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/80 bg-zinc-50 dark:bg-zinc-950/60">
+                        <h4 class="text-sm font-bold text-zinc-950 dark:text-white mb-2">Engineering &amp; DevOps</h4>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">Infrastructure Automation · CI/CD Pipelines · High Availability · Systems Monitoring</p>
+                    </div>
+                    <div class="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/80 bg-zinc-50 dark:bg-zinc-950/60">
+                        <h4 class="text-sm font-bold text-zinc-950 dark:text-white mb-2">Business Alignment</h4>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">Change Management · Cross-Functional Leadership · Risk Mitigation · Vendor Evaluation</p>
+                    </div>
+                </div>
             </div>
-            <p class="text-gray-400 text-sm tracking-wide">&copy; <span id="year"></span> Bryan Cerezo</p>
+        </section>
+
+        <!-- Dedicated Education & Certifications -->
+        <section id="education" aria-labelledby="education-heading" class="py-20 md:py-24 px-4 sm:px-6 lg:px-8 border-b border-zinc-200 dark:border-zinc-800/80">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-12">
+                    <p class="font-mono text-xs text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-2">05 / Credentials</p>
+                    <h2 id="education-heading" class="text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                        Education &amp; Certifications
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                        <span class="font-mono text-[11px] uppercase tracking-wider text-blue-600 dark:text-blue-400">Degree</span>
+                        <h3 class="text-lg font-bold text-zinc-950 dark:text-white mt-2">Bachelor of Science in Information Technology</h3>
+                        <p class="text-sm text-zinc-700 dark:text-zinc-300 mt-1">Universidad de Dagupan <span class="text-zinc-500 italic">(formerly Colegio de Dagupan)</span></p>
+                        <p class="font-mono text-xs text-zinc-500 mt-3">JUN 2011 — APR 2015</p>
+                    </div>
+
+                    <div class="p-6 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                        <span class="font-mono text-[11px] uppercase tracking-wider text-blue-600 dark:text-blue-400">Eligibility</span>
+                        <h3 class="text-lg font-bold text-zinc-950 dark:text-white mt-2">Civil Service Eligibility — Professional Level</h3>
+                        <p class="text-sm text-zinc-700 dark:text-zinc-300 mt-1">Civil Service Commission — Philippines</p>
+                        <p class="font-mono text-xs text-zinc-500 mt-3">CREDENTIAL ID: 13-191115-1321 · ISSUED AUG 2019</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- High-Converting Contact Section -->
+        <section id="contact" aria-labelledby="contact-heading" class="py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center space-y-6">
+                <p class="font-mono text-xs text-blue-600 dark:text-blue-400 uppercase tracking-widest">06 / Get in Touch</p>
+                <h2 id="contact-heading" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+                    Looking for a Solutions Architect?
+                </h2>
+                <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
+                    I am actively exploring Solutions Architect and Technical Product roles in the <strong class="text-zinc-900 dark:text-zinc-200">UAE, Australia</strong>, and remote-first global organizations.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4 pt-4">
+                    <a href="mailto:thebryancerezo@gmail.com" class="inline-flex items-center gap-2 px-7 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold text-sm transition shadow-lg shadow-blue-600/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        thebryancerezo@gmail.com
+                    </a>
+                    <a href="https://linkedin.com/in/bryancerezo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-7 py-4 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-300 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-700 rounded-xl font-semibold text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                        <i class="fab fa-linkedin" aria-hidden="true"></i>
+                        LinkedIn
+                    </a>
+                    <a href="files/Bryan_Cerezo_CV.pdf" download class="inline-flex items-center gap-2 px-7 py-4 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-300 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-700 rounded-xl font-semibold text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                        <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
+                        Download CV (PDF)
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-zinc-200 dark:border-zinc-800/80 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono text-zinc-500">
+            <p>&copy; <span id="year"></span> Bryan Cerezo. All rights reserved.</p>
+            <div class="flex items-center gap-6">
+                <a href="https://linkedin.com/in/bryancerezo" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="hover:text-zinc-900 dark:hover:text-white transition">LinkedIn</a>
+                <a href="mailto:thebryancerezo@gmail.com" aria-label="Send Email" class="hover:text-zinc-900 dark:hover:text-white transition">Email</a>
+            </div>
         </div>
     </footer>
+
+    <!-- Accessible Architecture Case Study Modal -->
+    <div id="case-study-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-zinc-950/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="flex items-start justify-between gap-4 p-6 border-b border-zinc-200 dark:border-zinc-800">
+                <div>
+                    <p id="modal-meta" class="font-mono text-xs text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-1"></p>
+                    <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white"></h3>
+                </div>
+                <button id="modal-close" type="button" aria-label="Close case study modal" class="p-2 rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">
+                    <i class="fas fa-xmark text-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-6 overflow-y-auto text-sm leading-relaxed">
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-500 mb-2">Business Context &amp; Challenge</h4>
+                    <p id="modal-challenge" class="text-zinc-700 dark:text-zinc-300"></p>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-500 mb-2">Architectural Solution</h4>
+                    <p id="modal-solution" class="text-zinc-700 dark:text-zinc-300"></p>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-500 mb-2">Key Technologies &amp; Patterns</h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/50 flex flex-wrap items-center justify-between gap-4">
+                <span id="modal-client" class="font-mono text-xs text-zinc-500"></span>
+                <div id="modal-link-wrapper"></div>
+            </div>
+        </div>
+    </div>
 
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
-        const themeToggleDarkIconMobile = document.getElementById('theme-toggle-dark-icon-mobile');
-        const themeToggleLightIconMobile = document.getElementById('theme-toggle-light-icon-mobile');
+        /* ---------- Case Study Modal Details (All 9 Projects) ---------- */
+        const caseStudies = {
+            'gah-5g': {
+                title: 'Globe At Home 5G Wi-Fi',
+                client: 'Globe Telecom',
+                badge: 'Telecom · 5G',
+                challenge: 'Launching fixed-wireless 5G hardware required seamless digital acquisition while enforcing strict geographic network boundaries to prevent unauthorized roaming and tower congestion.',
+                solution: 'Designed an end-to-end acquisition and post-sales architecture integrating e-commerce checkout, automated network provisioning, and location-based access controls (geolocking) across LoopDL’s the101 and loop 5G devices.',
+                stack: ['Solutions Architecture', 'REST APIs', 'Geolocking', 'Telecom Provisioning', 'Microservices'],
+                url: 'https://shop.globe.com.ph/gah5gwifi/discovery/'
+            },
+            'gcash-offboarding': {
+                title: 'Basic Account Offboarding',
+                client: 'GCash',
+                badge: 'FinTech · Compliance',
+                challenge: 'Unverified basic e-wallet accounts posed regulatory compliance risks under Central Bank (BSP Circular 921) mandates, requiring structured offboarding without disrupting active user balances or platform stability.',
+                solution: 'Owned the end-to-end compliance roadmap, decomposing regulatory mandates into staged technical requirements, automated notification flows, and graceful account sunsetting workflows for engineering squads.',
+                stack: ['Product Ownership', 'BSP Compliance', 'FinTech Risk', 'Jira / Agile', 'API Orchestration'],
+                url: null
+            },
+            'ubp-nps': {
+                title: 'One NPS (Net Promoter Score)',
+                client: 'UnionBank',
+                badge: 'Banking · Analytics',
+                challenge: 'Customer satisfaction data was siloed across web, mobile, and branch channels, preventing leadership from getting a unified real-time view of customer sentiment.',
+                solution: 'Architected a centralized ingestion and aggregation pipeline unifying Net Promoter Score telemetry from all digital banking touchpoints into a single executive reporting platform.',
+                stack: ['Data Aggregation', 'REST APIs', 'JSON', 'Cloud Architecture', 'System Design'],
+                url: null
+            },
+            'ubp-loans': {
+                title: 'UnionBank Personal Loans',
+                client: 'UnionBank',
+                badge: 'Banking · Lending',
+                challenge: 'Manual credit evaluation and exception handling slowed down personal loan approvals and increased customer drop-off during digital onboarding.',
+                solution: 'Designed an automated Straight-Through Processing (STP) architecture with structured deviation-request routing, enabling rapid credit decisioning for standard applications while cleanly escalating edge cases.',
+                stack: ['Solutions Architecture', 'STP Workflows', 'Banking APIs', 'System Integration', 'UML'],
+                url: 'https://apply.cc-pl.unionbankph.com/PLCC/Prequalifacton_PL_1stScreen?scode=DLORUBLMP1&pcode=PL201'
+            },
+            'ubp-installments': {
+                title: 'UnionBank Visa & MasterCard Installments',
+                client: 'UnionBank',
+                badge: 'Payments · Global',
+                challenge: 'Enabling point-of-sale installment plans across both domestic and cross-border card networks required harmonizing disparate settlement rules and real-time authorization flows.',
+                solution: 'Architected a scalable global installment integration layer connecting Visa/MasterCard rails with UnionBank’s core card management and billing systems.',
+                stack: ['Card Networks', 'Payment Architecture', 'REST / SOAP', 'Enterprise Integration'],
+                url: null
+            },
+            'citi-migration': {
+                title: 'Citibank PH to UnionBank PH Migration',
+                client: 'UnionBank',
+                badge: 'M&A · Data Migration',
+                challenge: 'Consolidating acquired retail banking portfolios demanded zero data loss, strict financial reconciliation, and minimal customer downtime during cutover.',
+                solution: 'Contributed architectural mapping, data validation specifications, and cross-system integration support to transition legacy Citibank customer records onto UnionBank’s core banking infrastructure.',
+                stack: ['Data Migration', 'SQL', 'Core Banking', 'Risk Mitigation', 'Enterprise Architecture'],
+                url: null
+            },
+            'gfiber-prepaid': {
+                title: 'GFiber Prepaid',
+                client: 'Globe Telecom',
+                badge: 'Telecom · Broadband',
+                challenge: 'Bringing prepaid fiber broadband to mass-market consumers required eliminating manual installation scheduling and high-friction aftersales support.',
+                solution: 'Designed end-to-end digital acquisition, automated modem provisioning, and self-service technician dispatch workflows natively integrated into the GlobeOne super-app.',
+                stack: ['Microservices', 'Automated Provisioning', 'Mobile Ecosystem', 'API Integration'],
+                url: 'https://gfiberprepaid.globe.com.ph/'
+            },
+            'gfiber-postpaid': {
+                title: 'GFiber Postpaid',
+                client: 'Globe Telecom',
+                badge: 'Telecom · Broadband',
+                challenge: 'Postpaid broadband onboarding suffered from manual identity checks and fragmented fulfillment handoffs between sales and field operations.',
+                solution: 'Architected a streamlined digital onboarding pipeline incorporating Zoloz eKYC identity verification, automated serviceability checks, and end-to-end order provisioning.',
+                stack: ['Zoloz eKYC', 'Telecom Architecture', 'Automated Provisioning', 'REST APIs'],
+                url: 'https://shop.globe.com.ph/broadband/'
+            },
+            'globe-online-shop': {
+                title: 'New Globe Online Shop',
+                client: 'Globe Telecom',
+                badge: 'Telecom · E-Commerce',
+                challenge: 'Legacy e-commerce channels struggled with high-volume prepaid top-ups and complex postpaid plan renewals requiring real-time billing synchronization.',
+                solution: 'Designed modular e-commerce workflows for high-throughput "Buy Load" ecosystems and automated Postpaid renewal journeys with real-time plan swapping.',
+                stack: ['E-Commerce', 'Magento / Elastic Path', 'CI/CD', 'High Availability'],
+                url: 'https://shop.globe.com.ph/'
+            }
+        };
 
-        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-            themeToggleLightIcon?.classList.remove('hidden');
-            themeToggleLightIconMobile?.classList.remove('hidden');
-        } else {
-            document.documentElement.classList.remove('dark');
-            themeToggleDarkIcon?.classList.remove('hidden');
-            themeToggleDarkIconMobile?.classList.remove('hidden');
+        /* ---------- Filter Static Cards ---------- */
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                filterBtns.forEach(b => {
+                    b.className = 'filter-btn px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800 hover:text-zinc-900 dark:hover:text-white transition';
+                });
+                btn.className = 'filter-btn px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 transition';
+
+                projectCards.forEach(card => {
+                    const matches = filter === 'all' || card.dataset.category === filter;
+                    card.classList.toggle('hidden', !matches);
+                });
+            });
+        });
+
+        /* ---------- Accessible Case Study Modal ---------- */
+        const modal = document.getElementById('case-study-modal');
+        const modalClose = document.getElementById('modal-close');
+        let lastFocusedElement = null;
+
+        document.querySelectorAll('.open-modal-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const p = caseStudies[btn.dataset.projectId];
+                if (!p) return;
+
+                lastFocusedElement = document.activeElement;
+                document.getElementById('modal-meta').textContent = `${p.badge} · ${p.client}`;
+                document.getElementById('modal-title').textContent = p.title;
+                document.getElementById('modal-challenge').textContent = p.challenge;
+                document.getElementById('modal-solution').textContent = p.solution;
+                document.getElementById('modal-client').textContent = `Enterprise Client: ${p.client}`;
+
+                document.getElementById('modal-tags').innerHTML = p.stack.map(tag =>
+                    `<span class="font-mono text-xs px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">${tag}</span>`
+                ).join('');
+
+                document.getElementById('modal-link-wrapper').innerHTML = p.url
+                    ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold text-xs transition">Visit Website <i class="fas fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i></a>`
+                    : `<span class="font-mono text-xs text-zinc-500">Proprietary / Internal System</span>`;
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+                modalClose.focus();
+            });
+        });
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            if (lastFocusedElement) lastFocusedElement.focus();
         }
+
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+        });
+
+        /* ---------- Theme Toggle ---------- */
+        const darkIcons = [
+            document.getElementById('theme-toggle-dark-icon'),
+            document.getElementById('theme-toggle-dark-icon-mobile')
+        ];
+        const lightIcons = [
+            document.getElementById('theme-toggle-light-icon'),
+            document.getElementById('theme-toggle-light-icon-mobile')
+        ];
+
+        function syncThemeIcons() {
+            const isDark = document.documentElement.classList.contains('dark');
+            lightIcons.forEach(el => el?.classList.toggle('hidden', !isDark));
+            darkIcons.forEach(el => el?.classList.toggle('hidden', isDark));
+        }
+        syncThemeIcons();
 
         function toggleTheme() {
-            themeToggleDarkIcon.classList.toggle('hidden');
-            themeToggleLightIcon.classList.toggle('hidden');
-            themeToggleDarkIconMobile.classList.toggle('hidden');
-            themeToggleLightIconMobile.classList.toggle('hidden');
-
-            if (document.documentElement.classList.contains('dark')) {
-                document.documentElement.classList.remove('dark');
-                localStorage.setItem('color-theme', 'light');
-            } else {
-                document.documentElement.classList.add('dark');
-                localStorage.setItem('color-theme', 'dark');
-            }
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
+            syncThemeIcons();
         }
-
         document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
         document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
 
+        /* ---------- Mobile Menu ---------- */
         const menuBtn = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');
 
         menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', String(!isHidden));
         });
 
-        const mobileLinks = mobileMenu.querySelectorAll('a');
-        mobileLinks.forEach(link => {
+        mobileMenu.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.add('hidden');
+                menuBtn.setAttribute('aria-expanded', 'false');
             });
         });
     </script>
