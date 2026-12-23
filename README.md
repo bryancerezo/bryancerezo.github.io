@@ -32,7 +32,7 @@ Built with pure HTML5 and styled with Tailwind CSS, the site features dark mode 
 .
 ├── index.html                 # Main HTML structure, layout, and scripts
 ├── files/                     # Downloadable documents
-│   └── BryanCerezo_CV.pdf    # Resume PDF linked to Download CV buttons
+│   └── BryanCerezo-CV.pdf    # Resume PDF linked to Download CV buttons
 ├── images/                    # Visual assets, photos, and icons
 │   ├── favicon.ico            # Browser tab icon
 │   ├── image-light.png        # Light mode profile portrait
